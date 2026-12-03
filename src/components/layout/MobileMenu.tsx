@@ -68,11 +68,11 @@ export function MobileMenu() {
         aria-label="Menú"
         onClose={() => setIsOpen(false)}
         onClick={handleDialogClick}
-        className="m-0 size-full max-h-none max-w-none bg-transparent text-foreground opacity-0 transition-[opacity,display,overlay] transition-discrete backdrop:bg-black/60 backdrop:opacity-0 backdrop:transition-[opacity,display,overlay] backdrop:transition-discrete open:opacity-100 open:backdrop:opacity-100 motion-reduce:transition-none motion-reduce:backdrop:transition-none md:hidden starting:open:opacity-0 starting:open:backdrop:opacity-0"
+        className="group m-0 size-full max-h-none max-w-none bg-transparent text-foreground transition-[display,overlay] transition-discrete backdrop:bg-black/60 backdrop:opacity-0 backdrop:transition-[opacity,display,overlay] backdrop:transition-discrete open:backdrop:opacity-100 motion-reduce:transition-none motion-reduce:backdrop:transition-none md:hidden starting:open:backdrop:opacity-0"
       >
         <div className="h-18 border-b border-line bg-bg-dark">
           <Container className="flex h-full items-center justify-between gap-6">
-            <Logo imageClassName="h-6.5" />
+            <Logo imageClassName="h-6.5" onClick={closeMenu} />
             <button
               type="button"
               aria-label="Cerrar menú"
@@ -83,7 +83,10 @@ export function MobileMenu() {
             </button>
           </Container>
         </div>
-        <nav aria-label="Navegación principal" className="bg-bg pt-4 pb-8">
+        <nav
+          aria-label="Navegación principal"
+          className="bg-bg pt-4 pb-8 opacity-0 transition-opacity group-open:opacity-100 motion-reduce:transition-none starting:group-open:opacity-0"
+        >
           <Container>
             <ul className="flex flex-col">
               {nav.map(({ href, label }, index) => (

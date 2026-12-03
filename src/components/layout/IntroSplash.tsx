@@ -5,7 +5,7 @@ import logo from "@/assets/brand/logo.svg";
 
 const COLUMN_COUNT = 8;
 
-const introScript = `if(location.pathname!=="/")document.documentElement.dataset.introSkip=""`;
+const introScript = `(function(){var root=document.documentElement;if(location.pathname!=="/"){root.dataset.introSkip="";return}if(!matchMedia("(prefers-reduced-motion: no-preference)").matches)return;root.dataset.introLock="";addEventListener("animationend",function unlock(event){if(event.animationName!=="intro-hide")return;delete root.dataset.introLock;removeEventListener("animationend",unlock)})})()`;
 
 const columns = Array.from({ length: COLUMN_COUNT }, (_, index) => index);
 

@@ -154,10 +154,12 @@
 @layer base {
   html {
     scroll-padding-top: 4.5rem;
+    scrollbar-gutter: stable;
     overflow-x: clip;
   }
 
-  html:has(dialog[open]) {
+  html:has(dialog[open]),
+  html[data-intro-lock] {
     overflow: hidden;
   }
 

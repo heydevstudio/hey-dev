@@ -6,11 +6,12 @@ import { homeHref, site } from "@/content/site";
 type Props = {
   imageClassName: string;
   preload?: boolean;
+  onClick?: () => void;
 };
 
-export function Logo({ imageClassName, preload = false }: Props) {
+export function Logo({ imageClassName, preload = false, onClick }: Props) {
   return (
-    <a href={homeHref} className="flex min-h-11 items-center">
+    <a href={homeHref} onClick={onClick} className="flex min-h-11 items-center">
       <Image
         src={logo}
         alt={`${site.name}, ir al inicio`}
