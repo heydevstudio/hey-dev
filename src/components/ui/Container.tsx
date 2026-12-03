@@ -13,7 +13,7 @@ export function Container({
 
   return (
     <div
-      className={`relative z-1 mx-auto px-6 ${maxWidth} ${className}`}
+      className={`relative z-1 mx-auto pr-[max(--spacing(6),env(safe-area-inset-right))] pl-[max(--spacing(6),env(safe-area-inset-left))] ${maxWidth} ${className}`}
       {...props}
     />
   );

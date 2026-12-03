@@ -29,7 +29,7 @@ export function WhatsAppFloatingButton() {
     <ExternalLink
       href={whatsappHref(messages.quote)}
       inert={!isVisible}
-      className={`fixed inset-x-0 bottom-0 z-90 flex items-center justify-center gap-2 bg-accent px-6 py-3.5 text-ui font-semibold text-on-accent shadow-floating transition-[opacity,translate,background-color] selection:bg-foreground selection:text-bg hover:bg-accent-hover motion-reduce:transition-[opacity,background-color] md:inset-x-auto md:top-1/2 md:right-0 md:bottom-auto md:-translate-y-1/2 md:rounded-l-md md:px-4.5 md:py-3 md:text-label md:shadow-floating-md md:[writing-mode:vertical-rl] ${
+      className={`fixed inset-x-0 bottom-0 z-90 flex items-center justify-center gap-2 bg-accent px-6 py-3.5 pb-[calc(--spacing(3.5)+env(safe-area-inset-bottom))] text-ui font-semibold text-on-accent shadow-floating transition-[opacity,translate,background-color] selection:bg-foreground selection:text-bg hover:bg-accent-hover motion-reduce:transition-[opacity,background-color] md:inset-x-auto md:top-1/2 md:right-[env(safe-area-inset-right)] md:bottom-auto md:-translate-y-1/2 md:rounded-l-md md:px-4.5 md:py-3 md:text-label md:shadow-floating-md md:[writing-mode:vertical-rl] ${
         isVisible
           ? "opacity-100"
           : "pointer-events-none translate-y-full opacity-0 md:translate-x-full"
