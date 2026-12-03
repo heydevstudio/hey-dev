@@ -154,7 +154,6 @@
 @layer base {
   html {
     scroll-padding-top: 4.5rem;
-    scrollbar-gutter: stable;
     overflow-x: clip;
   }
 
