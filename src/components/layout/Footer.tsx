@@ -12,8 +12,8 @@ export function Footer() {
       <Container className="flex flex-col items-center gap-0.5 text-center">
         <Logo imageClassName="h-5.5" />
         <p className="text-small text-faint">
-          © <CurrentYear buildYear={new Date().getFullYear()} /> {site.name}.
-          Todos los derechos reservados.
+          © <CurrentYear publishedYear={new Date().getFullYear()} /> {site.name}
+          . Todos los derechos reservados.
         </p>
       </Container>
     </footer>

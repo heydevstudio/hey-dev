@@ -3,17 +3,12 @@
 import { useSyncExternalStore } from "react";
 
 type Props = {
-  buildYear: number;
+  publishedYear: number;
 };
 
-function subscribe() {
-  return () => {};
-}
+const subscribe = () => () => {};
+const getYear = () => new Date().getFullYear();
 
-function getYear() {
-  return new Date().getFullYear();
-}
-
-export function CurrentYear({ buildYear }: Props) {
-  return useSyncExternalStore(subscribe, getYear, () => buildYear);
+export function CurrentYear({ publishedYear }: Props) {
+  return useSyncExternalStore(subscribe, getYear, () => publishedYear);
 }
