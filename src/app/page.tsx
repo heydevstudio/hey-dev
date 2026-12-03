@@ -1,15 +1,38 @@
-import Header from "./components/Header/Header";
-import Main from "./components/Main/Main";
-import Footer from "./components/Footer";
+import { ScrollReveal } from "@/components/layout/ScrollReveal";
+import { WhatsAppFloatingButton } from "@/components/layout/WhatsAppFloatingButton";
+import { ClosingSection } from "@/components/sections/ClosingSection";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { ProcessSection } from "@/components/sections/ProcessSection";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { ServicesSection } from "@/components/sections/ServicesSection";
+import { VideoSection } from "@/components/sections/VideoSection";
+import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
+import { getOrganizationSchema, serializeJsonLd } from "@/lib/schema";
 
-function page() {
+export default function HomePage() {
   return (
     <>
-      <Header />
-      <Main />
-      <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(getOrganizationSchema()),
+        }}
+      />
+      <main id="main">
+        <HeroSection />
+        <WhyChooseUsSection />
+        <ServicesSection />
+        <ProjectsSection />
+        <VideoSection />
+        <ProcessSection />
+        <FaqSection />
+        <ClosingSection />
+        <ContactSection />
+      </main>
+      <WhatsAppFloatingButton />
+      <ScrollReveal />
     </>
   );
 }
-
-export default page;

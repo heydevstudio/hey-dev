@@ -1,0 +1,48 @@
+import type { CSSProperties } from "react";
+import Image from "next/image";
+
+import logo from "@/assets/brand/logo.svg";
+
+const COLUMN_COUNT = 8;
+
+const introScript = `if(location.pathname!=="/")document.documentElement.dataset.introSkip=""`;
+
+const columns = Array.from({ length: COLUMN_COUNT }, (_, index) => index);
+
+function columnVisibility(index: number) {
+  if (index >= 6) return "hidden lg:block";
+  if (index >= 4) return "hidden sm:block";
+  return "";
+}
+
+export function IntroSplash() {
+  return (
+    <>
+      <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-400 in-data-intro-skip:hidden motion-reduce:hidden"
+      >
+        <div className="pointer-events-auto flex size-full animate-intro-hide">
+          {columns.map((index) => (
+            <span
+              key={index}
+              style={{ "--column-index": index } as CSSProperties}
+              className={`flex-1 animate-intro-column bg-bg-dark ${columnVisibility(index)}`}
+            />
+          ))}
+        </div>
+        <div className="absolute inset-0 grid animate-intro-logo-out place-items-center">
+          <div className="relative px-2 py-1 after:absolute after:inset-0 after:animate-intro-wipe after:bg-accent">
+            <Image
+              src={logo}
+              alt=""
+              loading="eager"
+              className="h-10 w-auto animate-intro-logo xs:h-14 lg:h-20"
+            />
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

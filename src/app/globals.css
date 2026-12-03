@@ -1,28 +1,246 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
-  font-size: 17.5px;
-}
+@theme {
+  --breakpoint-xs: 30.0625rem;
+  --breakpoint-sm: 47.5625rem;
+  --breakpoint-md: 53.8125rem;
+  --breakpoint-lg: 64.0625rem;
 
-body {
-  font-family: var(--font-poppins);
-}
+  --color-bg: #0c0c0c;
+  --color-bg-alt: rgb(17 17 17);
+  --color-bg-dark: rgb(5 5 5);
+  --color-bg-elevated: rgb(22 22 22);
+  --color-bg-elevated-2: rgb(27 27 27);
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.15);
+  --color-accent: #94e33a;
+  --color-accent-hover: rgb(176 255 86);
+  --color-accent-glow: color-mix(in srgb, var(--color-accent) 9%, transparent);
+  --color-on-accent: rgb(15 23 6);
+  --color-foreground: #f2f2f2;
+  --color-muted: rgb(190 190 190);
+  --color-faint: rgb(135 135 135);
+  --color-error: rgb(255 162 162);
 
-@media screen and (max-width: 1535px) {
-  html {
-    font-size: 16px;
+  --container-site: 76.25rem;
+  --container-narrow: 47.5rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+
+  --shadow-floating: 0 -8px 24px -10px rgb(0 0 0 / 0.5);
+  --shadow-floating-md: -8px 0 24px -10px rgb(0 0 0 / 0.5);
+  --shadow-raised: 0 30px 60px -24px rgb(0 0 0 / 0.5);
+
+  --tracking-hero: -0.02em;
+  --tracking-title: -0.01em;
+  --tracking-label: 0.06em;
+
+  --leading-hero: 1.08;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-intro: cubic-bezier(0.76, 0, 0.24, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: var(--ease-smooth);
+
+  --text-small: 0.82rem;
+  --text-label: 0.85rem;
+  --text-ui: 0.95rem;
+  --text-ui-lg: calc(1.02rem * var(--scale-step));
+  --text-menu: 1.375rem;
+  --text-menu-md: 0.95rem;
+  --text-body: 1rem;
+  --text-body-md: calc(1rem / var(--scale-step));
+  --text-item: calc(1rem * var(--scale-step));
+  --text-lead: calc(1rem * var(--hero-scale));
+  --text-subtitle: clamp(1.2rem, 2.6vw, 1.9rem);
+  --text-title: clamp(1.8rem, 3vw, 2.5rem);
+  --text-closing: calc(var(--text-title) * 1.25);
+  --text-hero: 2.4rem;
+  --text-hero-xs: clamp(2.6rem, 5.6vw, 4.2rem);
+  --text-stat: calc(1.15rem * var(--hero-scale));
+  --text-stat-label: calc(0.78rem * var(--hero-scale));
+  --text-step: 3.6rem;
+  --text-marquee: 1.1rem;
+  --text-marquee-md: 1.4rem;
+
+  --animate-hero-in: hero-in 700ms var(--ease-smooth) both;
+  --animate-intro-wipe: intro-wipe 850ms var(--ease-intro) 100ms both;
+  --animate-intro-logo: intro-logo 1ms step-start 420ms both;
+  --animate-intro-logo-out: intro-logo-out 450ms var(--ease-intro) 1000ms
+    forwards;
+  --animate-intro-hide: intro-hide 1ms step-start 2150ms forwards;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+  }
+
+  @keyframes intro-wipe {
+    0% {
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    45% {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    55% {
+      transform: scaleX(1);
+      transform-origin: right;
+    }
+    100% {
+      transform: scaleX(0);
+      transform-origin: right;
+    }
+  }
+
+  @keyframes intro-logo {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes intro-logo-out {
+    to {
+      opacity: 0;
+      transform: translateY(-2rem);
+    }
+  }
+
+  @keyframes intro-column {
+    to {
+      transform: translateY(-100%);
+    }
+  }
+
+  @keyframes intro-hide {
+    to {
+      visibility: hidden;
+    }
   }
 }
 
-@media screen and (max-width: 767px) {
-  html {
-    font-size: 14.5px;
+@theme inline {
+  --animate-marquee: marquee var(--marquee-duration) linear infinite;
+  --animate-intro-column: intro-column 700ms var(--ease-intro)
+    calc(1000ms + var(--column-index) * 60ms) forwards;
+
+  --font-sans:
+    var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+:root {
+  --scale-step: calc(1.02 / 0.95);
+  --hero-scale: calc(var(--scale-step) * var(--scale-step));
+}
+
+@media (width < 30.0625rem) {
+  :root {
+    --text-title: 1.6rem;
   }
 }
 
-@media screen and (max-width: 383px) {
+@layer base {
   html {
-    font-size: 13px;
+    scroll-padding-top: 4.5rem;
+    overflow-x: clip;
   }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-foreground);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  figcaption,
+  blockquote {
+    text-wrap: pretty;
+  }
+
+  input {
+    text-overflow: ellipsis;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (scripting: enabled) {
+      [data-reveal] {
+        transition:
+          opacity 700ms var(--ease-smooth) var(--reveal-delay, 0ms),
+          transform 700ms var(--ease-smooth) var(--reveal-delay, 0ms);
+      }
+
+      [data-reveal]:not([data-revealed]) {
+        opacity: 0;
+        transform: translateY(2rem);
+      }
+
+      [data-reveal-media] {
+        transition: transform 700ms var(--ease-smooth) var(--reveal-delay, 0ms);
+      }
+
+      [data-reveal]:not([data-revealed]) [data-reveal-media] {
+        transform: scale(1.08);
+      }
+    }
+  }
+}
+
+@utility bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: 0 -28px;
+  mask-image: radial-gradient(
+    ellipse 65% 25% at 50% 0%,
+    black 40%,
+    transparent 100%
+  );
 }
