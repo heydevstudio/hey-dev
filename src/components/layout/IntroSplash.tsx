@@ -5,7 +5,9 @@ import logo from "@/assets/brand/logo.svg";
 
 const COLUMN_COUNT = 8;
 
-const introScript = `(function(){var root=document.documentElement;if(location.pathname!=="/"){root.dataset.introSkip="";return}if(!matchMedia("(prefers-reduced-motion: no-preference)").matches)return;root.dataset.introLock="";addEventListener("animationend",function unlock(event){if(event.animationName!=="intro-hide")return;delete root.dataset.introLock;removeEventListener("animationend",unlock)})})()`;
+const introScript = `(function(){var root=document.documentElement;if(location.pathname!=="/"){root.dataset.introSkip="";return}if(!matchMedia("(prefers-reduced-motion: no-preference)").matches)return;root.dataset.introLock="";addEventListener("animationstart",function unlock(event){if(event.animationName!=="intro-column")return;delete root.dataset.introLock;removeEventListener("animationstart",unlock)})})()`;
+
+const playScript = `(function(){var root=document.documentElement;if(!("introLock" in root.dataset))return;var started=false;function play(){if(started)return;started=true;requestAnimationFrame(function(){requestAnimationFrame(function(){root.dataset.introPlay=""})})}var logo=document.querySelector("[data-intro-splash] img");if(logo&&logo.decode)logo.decode().then(play,play);else play();addEventListener("load",play)})()`;
 
 const columns = Array.from({ length: COLUMN_COUNT }, (_, index) => index);
 
@@ -21,6 +23,7 @@ export function IntroSplash() {
       <script dangerouslySetInnerHTML={{ __html: introScript }} />
       <div
         aria-hidden="true"
+        data-intro-splash
         className="pointer-events-none fixed inset-0 z-400 in-data-intro-skip:hidden motion-reduce:hidden"
       >
         <div className="pointer-events-auto flex size-full animate-intro-hide">
@@ -43,6 +46,7 @@ export function IntroSplash() {
           </div>
         </div>
       </div>
+      <script dangerouslySetInnerHTML={{ __html: playScript }} />
     </>
   );
 }

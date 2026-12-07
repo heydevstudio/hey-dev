@@ -20,7 +20,7 @@
   --color-foreground: #f2f2f2;
   --color-muted: rgb(190 190 190);
   --color-faint: rgb(135 135 135);
-  --color-error: rgb(255 162 162);
+  --color-error: rgb(255 122 122);
 
   --container-site: 76.25rem;
   --container-narrow: 47.5rem;
@@ -227,6 +227,11 @@
       }
     }
   }
+}
+
+html[data-intro-lock]:not([data-intro-play]) [data-intro-splash] *,
+html[data-intro-lock]:not([data-intro-play]) [data-intro-splash] *::after {
+  animation-play-state: paused;
 }
 
 @utility bg-noise {
