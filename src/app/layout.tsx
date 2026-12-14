@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Poppins } from "next/font/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -8,15 +8,12 @@ import { site } from "@/content/site";
 
 import "./globals.css";
 
-const poppins = localFont({
-  src: [
-    { path: "./fonts/poppins-latin-400-normal.woff2", weight: "400" },
-    { path: "./fonts/poppins-latin-500-normal.woff2", weight: "500" },
-    { path: "./fonts/poppins-latin-600-normal.woff2", weight: "600" },
-    { path: "./fonts/poppins-latin-700-normal.woff2", weight: "700" },
-  ],
+const poppins = Poppins({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
   variable: "--font-poppins",
   display: "swap",
+  fallback: ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
 });
 
 export const metadata: Metadata = {

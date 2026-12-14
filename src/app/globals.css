@@ -135,9 +135,7 @@
   --animate-intro-column: intro-column 700ms var(--ease-intro)
     calc(1000ms + var(--column-index) * 60ms) forwards;
 
-  --font-sans:
-    var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
+  --font-sans: var(--font-poppins);
 }
 
 :root {
