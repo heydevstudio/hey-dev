@@ -115,7 +115,7 @@ export function ReelPlayer() {
         ref={ctaRef}
         href={whatsappHref(messages.reel)}
         inert={!isCtaVisible}
-        className={`absolute inset-x-3.5 bottom-11.5 inline-flex items-center justify-center rounded-sm bg-accent p-3 text-label font-medium whitespace-nowrap text-on-accent transition-[opacity,translate] selection:bg-foreground selection:text-bg motion-reduce:transition-opacity ${
+        className={`absolute inset-x-3.5 bottom-11.5 inline-flex items-center justify-center rounded-sm bg-accent p-3 text-label font-medium whitespace-nowrap text-on-accent transition-[opacity,translate,background-color] selection:bg-foreground selection:text-bg hover:bg-accent-hover motion-reduce:transition-[opacity,background-color] ${
           isCtaVisible
             ? "opacity-100"
             : "pointer-events-none translate-y-2 opacity-0"
