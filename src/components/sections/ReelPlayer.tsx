@@ -13,16 +13,18 @@ const CTA_REVEAL_TIME = 22.2;
 export function ReelPlayer() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasStarted, setHasStarted] = useState(false);
-  const [isCtaVisible, setIsCtaVisible] = useState(false);
+  const [hasReachedCta, setHasReachedCta] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const isCtaVisible = hasReachedCta && !isFullscreen;
   const shouldFocusVideo = useRef(false);
   const shouldFocusCta = useRef(false);
   const ctaRef = useRef<HTMLAnchorElement>(null);
 
-  function showCta(isVisible: boolean) {
-    if (isVisible && !isCtaVisible) {
+  function updateCta(hasReached: boolean) {
+    if (hasReached && !hasReachedCta) {
       shouldFocusCta.current = document.activeElement === videoRef.current;
     }
-    setIsCtaVisible(isVisible);
+    setHasReachedCta(hasReached);
   }
 
   function startPlayback(event: MouseEvent<HTMLElement>) {
@@ -36,6 +38,16 @@ export function ReelPlayer() {
     if (video.paused || video.ended) video.play().catch(() => undefined);
     else video.pause();
   }
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const updateFullscreen = () =>
+      setIsFullscreen(document.fullscreenElement === video);
+    video.addEventListener("fullscreenchange", updateFullscreen);
+    return () =>
+      video.removeEventListener("fullscreenchange", updateFullscreen);
+  }, []);
 
   useEffect(() => {
     if (hasStarted && shouldFocusVideo.current) {
@@ -66,16 +78,16 @@ export function ReelPlayer() {
               : undefined
         }
         onPlay={() => setHasStarted(true)}
-        onEnded={() => showCta(true)}
+        onEnded={() => updateCta(true)}
         onTimeUpdate={(event) =>
-          showCta(event.currentTarget.currentTime >= CTA_REVEAL_TIME)
+          updateCta(event.currentTarget.currentTime >= CTA_REVEAL_TIME)
         }
         onSeeking={(event) => {
           if (event.currentTarget.currentTime < CTA_REVEAL_TIME) {
-            showCta(false);
+            updateCta(false);
           }
         }}
-        className={`block size-full bg-bg-dark object-cover ${hasStarted && !isCtaVisible ? "" : "cursor-pointer"}`}
+        className={`block size-full bg-bg-dark object-cover [&:fullscreen]:object-contain ${hasStarted && !isCtaVisible ? "" : "cursor-pointer"}`}
       >
         <source src="/video.mp4" type="video/mp4" />
         Tu navegador no soporta video HTML5.
